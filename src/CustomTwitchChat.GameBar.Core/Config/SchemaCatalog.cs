@@ -96,6 +96,8 @@ public static class SchemaCatalog
             Toggle("enableBttv", "emotes", "yes"),
             Toggle("enableFfz", "emotes", "yes"),
             Toggle("enableTwemoji", "emotes", "yes"),
+            Toggle("showGifs", "emotes", "yes"),
+            F("gifMaxHeight", "number", "emotes", 150d, 48d, 320d),
             Toggle("showSubs", "events", "yes"),
             F("subColor", "color", "events", "rgba(255,159,28,1)"),
             Toggle("showCheers", "events", "yes"),

@@ -56,6 +56,7 @@ public sealed partial class SettingsWidgetPage
         _emote7tvCheck = CreateCheck("7TV");
         _emoteBttvCheck = CreateCheck("BetterTTV");
         _emoteFfzCheck = CreateCheck("FrankerFaceZ");
+        _showGifsCheck = CreateCheck("GIFs (Tier 2+)");
         _subsCheck = CreateCheck("Subs / Gifts");
         _cheersCheck = CreateCheck("Bits Cheers");
         _raidsCheck = CreateCheck("Raids");

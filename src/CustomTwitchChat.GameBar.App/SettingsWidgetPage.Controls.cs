@@ -93,6 +93,7 @@ public sealed partial class SettingsWidgetPage
         checksGrid.Children.Add(_emote7tvCheck);
         checksGrid.Children.Add(_emoteBttvCheck);
         checksGrid.Children.Add(_emoteFfzCheck);
+        checksGrid.Children.Add(_showGifsCheck);
         formStack.Children.Add(checksGrid);
 
         var eventsGrid = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
@@ -159,6 +160,7 @@ public sealed partial class SettingsWidgetPage
         var simBar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(0, 0, 0, 8) };
         simBar.Children.Add(CreateButton("+ Message", (_, _) => TriggerSimulation("testMessage")));
         simBar.Children.Add(CreateButton("+ Emote", (_, _) => TriggerSimulation("testSolo")));
+        simBar.Children.Add(CreateButton("+ GIF", (_, _) => TriggerSimulation("testGif")));
         simBar.Children.Add(CreateButton("+ Sub", (_, _) => TriggerSimulation("testSub")));
         simBar.Children.Add(CreateButton("+ Cheer", (_, _) => TriggerSimulation("testCheer")));
         simBar.Children.Add(CreateButton("+ Raid", (_, _) => TriggerSimulation("testRaid")));
