@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com), versioning: [SemVer](https://semver.org).
 
+## [0.2.0](https://github.com/LevyArsOS/custom-twitch-chat-gamebar/compare/v0.1.1...v0.2.0) - 2026-12-06
+
+### Added
+- **packaging:** add AppInstaller auto-updates, in-app banner and signing docs [#11] (05f0fff)
+- **config:** add Tier 2+ subscriber GIF schema parity and Game Bar UI controls [#9] (b14f8fa)
+
+### Fixed
+- **packaging:** export public .cer when signing with self-signed MSIX_PFX_BASE64 [#11] (063739d)
+
 ## [0.1.1](https://github.com/LevyArsOS/custom-twitch-chat-gamebar/compare/v0.1.0...v0.1.1) - 2026-11-24
 
 ### Fixed
