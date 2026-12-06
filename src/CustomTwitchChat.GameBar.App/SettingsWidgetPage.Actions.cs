@@ -77,6 +77,35 @@ public sealed partial class SettingsWidgetPage
         await Launcher.LaunchUriAsync(new Uri("ctc-gamebar://configure"));
     }
 
+    private async void OpenUpdateTargetAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_updateTargetUrl)) return;
+        await Launcher.LaunchUriAsync(new Uri(_updateTargetUrl));
+    }
+
+    private async Task CheckForUpdatesAsync()
+    {
+        try
+        {
+            var current = typeof(SettingsWidgetPage).Assembly.GetName().Version?.ToString(3) ?? "0.0.0";
+            var checker = new CustomTwitchChat.GameBar.Core.Updates.ReleaseUpdateChecker();
+            var result = await checker.CheckForUpdateAsync(current);
+            if (!result.IsUpdateAvailable) return;
+            var target = !string.IsNullOrWhiteSpace(result.InstallerUrl) ? result.InstallerUrl : result.ReleaseUrl;
+            if (string.IsNullOrWhiteSpace(target)) return;
+            RunOnUi(() =>
+            {
+                _updateTargetUrl = target;
+                _updateButton.Content = $"Update available: v{result.LatestVersion} (Click to install)";
+                _updateButton.Visibility = Windows.UI.Xaml.Visibility.Visible;
+            });
+        }
+        catch (Exception ex)
+        {
+            App.Trace($"CheckForUpdatesAsync ignored error: {ex.Message}");
+        }
+    }
+
     private async void OpenWebConfiguratorAsync()
     {
         await Launcher.LaunchUriAsync(new Uri("https://levyarsos.github.io/custom-twitch-chat/"));

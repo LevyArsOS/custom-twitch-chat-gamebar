@@ -24,6 +24,12 @@ Widget nativo para Xbox Game Bar (`Microsoft.Gaming.XboxGameBar`) que embute o [
    - Clique em **Instalar** na janela nativa do Instalador de Aplicativos do Windows.
 3. Abra **Custom Twitch Chat** no Menu Iniciar para escolher seu canal, importar uma configuração do configurador web (`.json` / `.html` / link `#c=1...`) ou fazer login com a Twitch.
 4. Pressione `Win+G` em qualquer jogo, abra **Menu de Widgets** -> **Custom Twitch Chat Overlay**, clique em **Fixar (Pin)** e ative o ícone de **Click-through** para manter o chat transparente por cima do jogo.
+5. **Atualizações**: Pacotes instalados via `Install.cmd` (ou `CustomTwitchChat.GameBar.appinstaller`) verificam atualizações automaticamente ao abrir quando assinados com certificado persistente, e o Configurador Desktop também avisa quando há uma nova versão no GitHub Releases.
+
+### Assinatura de Código e Privacidade
+
+- **Assinatura de Código**: A assinatura gratuita de releases Windows é fornecida via [SignPath.io](https://signpath.io/) / SignPath Foundation (ou certificado persistente via `MSIX_PFX_BASE64`).
+- **Privacidade**: Este aplicativo não coleta telemetria nem analytics. Conexões de chat, emotes e tokens OAuth opcionais da Twitch são comunicados diretamente entre o seu PC e os servidores da Twitch/CDNs, e todas as preferências ficam salvas apenas localmente no perfil do Windows (`LocalState`).
 
 ## Build e Instalação (Sideload) no Windows (Desenvolvedores)
 

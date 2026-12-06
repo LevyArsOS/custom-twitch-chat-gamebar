@@ -37,6 +37,13 @@ New-Item -ItemType Directory -Force -Path $ReleaseDir | Out-Null
 
 $MsixName = "CustomTwitchChat.GameBar-v$SemVer-$Platform.msix"
 $MsixPath = Join-Path $ReleaseDir $MsixName
+$StableMsixName = "CustomTwitchChat.GameBar-$Platform.msix"
+$StableMsixPath = Join-Path $ReleaseDir $StableMsixName
+$AppInstallerName = "CustomTwitchChat.GameBar.appinstaller"
+$AppInstallerPath = Join-Path $ReleaseDir $AppInstallerName
+$PkgName = $Identity.Name
+$RepoSlug = "LevyArsOS/custom-twitch-chat-gamebar"
+$LatestBaseUrl = "https://github.com/$RepoSlug/releases/latest/download"
 
 Write-Host "Packing $MsixName via $MakeAppx..."
 & $MakeAppx pack /o /d $LayoutDir /p $MsixPath
@@ -47,7 +54,15 @@ if (-not [string]::IsNullOrWhiteSpace($env:MSIX_PFX_BASE64)) {
     $UsesSelfSignedCert = $false
     $TempPfx = Join-Path $env:TEMP "ctc-release-sign.pfx"
     try {
-        [System.IO.File]::WriteAllBytes($TempPfx, [Convert]::FromBase64String($env:MSIX_PFX_BASE64))
+        $PfxBytes = [Convert]::FromBase64String($env:MSIX_PFX_BASE64)
+        [System.IO.File]::WriteAllBytes($TempPfx, $PfxBytes)
+        $PfxCert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new(
+            $TempPfx,
+            $env:MSIX_PFX_PASSWORD)
+        if ($PfxCert.Issuer -eq $PfxCert.Subject) {
+            $CerPath = Join-Path $ReleaseDir "CustomTwitchChat.cer"
+            Export-Certificate -Cert $PfxCert -FilePath $CerPath | Out-Null
+        }
         $SignArgs = @("sign", "/fd", "SHA256", "/a", "/f", $TempPfx, "/tr", "http://timestamp.digicert.com", "/td", "SHA256")
         if (-not [string]::IsNullOrWhiteSpace($env:MSIX_PFX_PASSWORD)) {
             $SignArgs += @("/p", $env:MSIX_PFX_PASSWORD)
@@ -84,6 +99,7 @@ $InstallCmd = @"
 setlocal
 set "DIR=%~dp0"
 set "CER=%DIR%CustomTwitchChat.cer"
+set "INSTALLER=%DIR%$AppInstallerName"
 set "MSIX=%DIR%$MsixName"
 
 if exist "%CER%" (
@@ -103,10 +119,38 @@ if exist "%CER%" (
 )
 
 echo Launching Custom Twitch Chat installer...
-start "" "%MSIX%"
+if exist "%INSTALLER%" (
+    start "" "%INSTALLER%"
+) else (
+    start "" "%MSIX%"
+)
 endlocal
 "@
 Set-Content -Path (Join-Path $ReleaseDir "Install.cmd") -Value $InstallCmd -Encoding ASCII
+
+Copy-Item $MsixPath $StableMsixPath -Force
+
+$AppInstallerXml = @"
+<?xml version="1.0" encoding="utf-8"?>
+<AppInstaller
+    xmlns="http://schemas.microsoft.com/appx/appinstaller/2021"
+    Version="$RawVersion"
+    Uri="$LatestBaseUrl/$AppInstallerName">
+  <MainPackage
+      Name="$PkgName"
+      Publisher="$Publisher"
+      Version="$RawVersion"
+      ProcessorArchitecture="$Platform"
+      Uri="$LatestBaseUrl/$StableMsixName" />
+  <UpdateSettings>
+    <OnLaunch HoursBetweenUpdateChecks="0" ShowPrompt="true" UpdateBlocksActivation="false" />
+    <AutomaticBackgroundTask />
+    <ForceUpdateFromAnyVersion>true</ForceUpdateFromAnyVersion>
+  </UpdateSettings>
+</AppInstaller>
+"@
+Set-Content -Path $AppInstallerPath -Value $AppInstallerXml -Encoding UTF8
+Copy-Item $AppInstallerPath (Join-Path $RepoRoot "AppPackages\$AppInstallerName") -Force
 
 $ReadmeInstall = @"
 Custom Twitch Chat — Xbox Game Bar Widget (v$SemVer)

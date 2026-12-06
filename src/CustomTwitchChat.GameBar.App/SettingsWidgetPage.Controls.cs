@@ -46,6 +46,10 @@ public sealed partial class SettingsWidgetPage
                 primary: true));
             formStack.Children.Add(desktopBanner);
         }
+        else
+        {
+            formStack.Children.Add(_updateButton);
+        }
 
         var chanRow = new Grid();
         chanRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
