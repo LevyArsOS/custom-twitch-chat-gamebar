@@ -54,7 +54,15 @@ if (-not [string]::IsNullOrWhiteSpace($env:MSIX_PFX_BASE64)) {
     $UsesSelfSignedCert = $false
     $TempPfx = Join-Path $env:TEMP "ctc-release-sign.pfx"
     try {
-        [System.IO.File]::WriteAllBytes($TempPfx, [Convert]::FromBase64String($env:MSIX_PFX_BASE64))
+        $PfxBytes = [Convert]::FromBase64String($env:MSIX_PFX_BASE64)
+        [System.IO.File]::WriteAllBytes($TempPfx, $PfxBytes)
+        $PfxCert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new(
+            $TempPfx,
+            $env:MSIX_PFX_PASSWORD)
+        if ($PfxCert.Issuer -eq $PfxCert.Subject) {
+            $CerPath = Join-Path $ReleaseDir "CustomTwitchChat.cer"
+            Export-Certificate -Cert $PfxCert -FilePath $CerPath | Out-Null
+        }
         $SignArgs = @("sign", "/fd", "SHA256", "/a", "/f", $TempPfx, "/tr", "http://timestamp.digicert.com", "/td", "SHA256")
         if (-not [string]::IsNullOrWhiteSpace($env:MSIX_PFX_PASSWORD)) {
             $SignArgs += @("/p", $env:MSIX_PFX_PASSWORD)
