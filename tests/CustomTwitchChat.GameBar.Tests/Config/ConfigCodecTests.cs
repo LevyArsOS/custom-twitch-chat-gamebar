@@ -9,9 +9,11 @@ public sealed class ConfigCodecTests
     [Fact]
     public void SchemaCatalog_ContainsAllExpectedFieldsAndLookupKeys()
     {
-        Assert.Equal(79, SchemaCatalog.Fields.Count);
+        Assert.Equal(81, SchemaCatalog.Fields.Count);
         Assert.Equal(SchemaCatalog.Fields.Count, SchemaCatalog.ByKey.Count);
         Assert.True(SchemaCatalog.ByKey.ContainsKey("channel"));
+        Assert.True(SchemaCatalog.ByKey.ContainsKey("showGifs"));
+        Assert.True(SchemaCatalog.ByKey.ContainsKey("gifMaxHeight"));
         Assert.True(SchemaCatalog.ByKey.ContainsKey("userNameBackgroundColor"));
         Assert.True(SchemaCatalog.ByKey.ContainsKey("textBorderRepeat"));
         Assert.True(SchemaCatalog.ByKey.ContainsKey("messageSliceWidth"));
@@ -45,6 +47,8 @@ public sealed class ConfigCodecTests
           "fontName": 123,
           "customCSS": { "bad": true },
           "hideAfter": null,
+          "showGifs": "invalid",
+          "gifMaxHeight": 9999,
           "extraUnknownKey": "dropped"
         }
         """;
@@ -60,6 +64,8 @@ public sealed class ConfigCodecTests
         Assert.Equal("123", normalized["fontName"]);
         Assert.Equal("", normalized["customCSS"]);
         Assert.Equal(999d, normalized["hideAfter"]);
+        Assert.Equal("yes", normalized["showGifs"]);
+        Assert.Equal(320d, normalized["gifMaxHeight"]);
         Assert.False(normalized.ContainsKey("extraUnknownKey"));
     }
 

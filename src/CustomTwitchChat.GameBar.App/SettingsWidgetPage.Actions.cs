@@ -24,6 +24,7 @@ public sealed partial class SettingsWidgetPage
     private readonly CheckBox _emote7tvCheck;
     private readonly CheckBox _emoteBttvCheck;
     private readonly CheckBox _emoteFfzCheck;
+    private readonly CheckBox _showGifsCheck;
     private readonly CheckBox _subsCheck;
     private readonly CheckBox _cheersCheck;
     private readonly CheckBox _raidsCheck;
