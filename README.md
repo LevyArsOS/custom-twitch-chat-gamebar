@@ -24,6 +24,12 @@ Native Xbox Game Bar widget (`Microsoft.Gaming.XboxGameBar`) that embeds [`custo
    - Click **Install** in the native Windows App Installer window.
 3. Open **Custom Twitch Chat** from the Start Menu to set your channel, import a config from the web configurator (`.json` / `.html` / `#c=1...` URL), or sign in with Twitch OAuth.
 4. Press `Win+G` in any game, open **Widget Menu** -> **Custom Twitch Chat Overlay**, click the **Pin** icon and the **Click-through** icon to keep chat transparent above your game.
+5. **Updates**: Packages installed via `Install.cmd` (or `CustomTwitchChat.GameBar.appinstaller`) check for updates automatically on launch when signed with a persistent certificate, and the Desktop Configurator also notifies you when a newer GitHub Release is available.
+
+### Code Signing & Privacy
+
+- **Code Signing**: Free code signing for Windows releases is provided via [SignPath.io](https://signpath.io/) / the SignPath Foundation (or a persistent CI signing certificate via `MSIX_PFX_BASE64`).
+- **Privacy**: This application collects no telemetry or analytics. Chat connections, 7TV/BTTV/FFZ emotes, and optional Twitch OAuth tokens are handled directly between your PC and Twitch/CDN endpoints, and preferences are stored strictly locally in your Windows user profile (`LocalState`).
 
 ## Build & Sideload on Windows (Developers)
 

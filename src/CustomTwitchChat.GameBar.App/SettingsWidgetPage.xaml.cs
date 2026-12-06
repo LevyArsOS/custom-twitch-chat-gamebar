@@ -20,6 +20,8 @@ public sealed partial class SettingsWidgetPage
     private readonly WebView _webView;
     private readonly TextBox _channelBox;
     private readonly TextBlock _statusText;
+    private readonly Button _updateButton;
+    private string _updateTargetUrl = string.Empty;
     private Dictionary<string, object> _workingConfig;
     private bool _hydrating;
 
@@ -73,6 +75,8 @@ public sealed partial class SettingsWidgetPage
             Margin = new Thickness(0, 6, 0, 0),
             TextWrapping = TextWrapping.Wrap,
         };
+        _updateButton = CreateButton("Update available", (_, _) => OpenUpdateTargetAsync(), primary: true);
+        _updateButton.Visibility = Visibility.Collapsed;
 
         HydrateControlsFromConfig();
         View = new Page
@@ -145,6 +149,10 @@ public sealed partial class SettingsWidgetPage
         App.Trace("SettingsWidgetPage navigating to overlay.html?preview=1");
         _webView.Navigate(new Uri("ms-appx-web:///WebAssets/overlay.html?preview=1"));
         _channelBox.Focus(FocusState.Programmatic);
+        if (_isDesktopMode)
+        {
+            _ = CheckForUpdatesAsync();
+        }
     }
 
     private void OnNativeInputKeyDown(object sender, KeyRoutedEventArgs e)
