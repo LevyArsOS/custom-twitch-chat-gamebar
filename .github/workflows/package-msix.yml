@@ -55,6 +55,7 @@ jobs:
           name: custom-twitch-chat-gamebar-release-x64
           path: |
             AppPackages/CustomTwitchChat.GameBar-*.zip
+            AppPackages/CustomTwitchChat.GameBar.appinstaller
             AppPackages/Release/*.msix
 
   attach-release-assets:
@@ -75,6 +76,7 @@ jobs:
         run: |
           gh release upload "${{ github.event.release.tag_name }}" \
             release-assets/*.zip \
+            release-assets/*.appinstaller \
             release-assets/Release/*.msix \
             --repo "${{ github.repository }}" \
             --clobber

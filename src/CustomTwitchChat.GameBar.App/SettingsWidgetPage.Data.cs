@@ -26,6 +26,7 @@ public sealed partial class SettingsWidgetPage
         _emote7tvCheck.IsChecked = GetStr("enable7tv", "yes") == "yes";
         _emoteBttvCheck.IsChecked = GetStr("enableBttv", "yes") == "yes";
         _emoteFfzCheck.IsChecked = GetStr("enableFfz", "yes") == "yes";
+        _showGifsCheck.IsChecked = GetStr("showGifs", "yes") == "yes";
         _subsCheck.IsChecked = GetStr("showSubs", "yes") == "yes";
         _cheersCheck.IsChecked = GetStr("showCheers", "yes") == "yes";
         _raidsCheck.IsChecked = GetStr("showRaids", "yes") == "yes";
@@ -55,6 +56,7 @@ public sealed partial class SettingsWidgetPage
         _workingConfig["enable7tv"] = _emote7tvCheck.IsChecked == true ? "yes" : "no";
         _workingConfig["enableBttv"] = _emoteBttvCheck.IsChecked == true ? "yes" : "no";
         _workingConfig["enableFfz"] = _emoteFfzCheck.IsChecked == true ? "yes" : "no";
+        _workingConfig["showGifs"] = _showGifsCheck.IsChecked == true ? "yes" : "no";
         _workingConfig["showSubs"] = _subsCheck.IsChecked == true ? "yes" : "no";
         _workingConfig["showCheers"] = _cheersCheck.IsChecked == true ? "yes" : "no";
         _workingConfig["showRaids"] = _raidsCheck.IsChecked == true ? "yes" : "no";
