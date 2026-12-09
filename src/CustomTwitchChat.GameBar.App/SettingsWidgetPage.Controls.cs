@@ -107,6 +107,12 @@ public sealed partial class SettingsWidgetPage
         eventsGrid.Children.Add(_streaksCheck);
         formStack.Children.Add(eventsGrid);
 
+        var rolesGrid = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
+        rolesGrid.Children.Add(_vipHighlightCheck);
+        rolesGrid.Children.Add(_modHighlightCheck);
+        rolesGrid.Children.Add(_broadcasterHighlightCheck);
+        formStack.Children.Add(rolesGrid);
+
         if (_isDesktopMode)
         {
             formStack.Children.Add(CreateSectionHeader("Twitch Login (OAuth Device Flow)"));
@@ -165,6 +171,7 @@ public sealed partial class SettingsWidgetPage
         simBar.Children.Add(CreateButton("+ Message", (_, _) => TriggerSimulation("testMessage")));
         simBar.Children.Add(CreateButton("+ Emote", (_, _) => TriggerSimulation("testSolo")));
         simBar.Children.Add(CreateButton("+ GIF", (_, _) => TriggerSimulation("testGif")));
+        simBar.Children.Add(CreateButton("+ VIP", (_, _) => TriggerSimulation("testVip")));
         simBar.Children.Add(CreateButton("+ Sub", (_, _) => TriggerSimulation("testSub")));
         simBar.Children.Add(CreateButton("+ Cheer", (_, _) => TriggerSimulation("testCheer")));
         simBar.Children.Add(CreateButton("+ Raid", (_, _) => TriggerSimulation("testRaid")));

@@ -31,6 +31,9 @@ public sealed partial class SettingsWidgetPage
         _cheersCheck.IsChecked = GetStr("showCheers", "yes") == "yes";
         _raidsCheck.IsChecked = GetStr("showRaids", "yes") == "yes";
         _streaksCheck.IsChecked = GetStr("showStreaks", "yes") == "yes";
+        _vipHighlightCheck.IsChecked = GetStr("showVipHighlight", "yes") == "yes";
+        _modHighlightCheck.IsChecked = GetStr("showModHighlight", "yes") == "yes";
+        _broadcasterHighlightCheck.IsChecked = GetStr("showBroadcasterHighlight", "yes") == "yes";
         _authEnabledCheck.IsChecked = GetStr("authEnabled", "no") == "yes";
         _authPointsCheck.IsChecked = GetStr("authPoints", "no") == "yes";
         _authFollowsCheck.IsChecked = GetStr("authFollows", "no") == "yes";
@@ -61,6 +64,9 @@ public sealed partial class SettingsWidgetPage
         _workingConfig["showCheers"] = _cheersCheck.IsChecked == true ? "yes" : "no";
         _workingConfig["showRaids"] = _raidsCheck.IsChecked == true ? "yes" : "no";
         _workingConfig["showStreaks"] = _streaksCheck.IsChecked == true ? "yes" : "no";
+        _workingConfig["showVipHighlight"] = _vipHighlightCheck.IsChecked == true ? "yes" : "no";
+        _workingConfig["showModHighlight"] = _modHighlightCheck.IsChecked == true ? "yes" : "no";
+        _workingConfig["showBroadcasterHighlight"] = _broadcasterHighlightCheck.IsChecked == true ? "yes" : "no";
         _workingConfig["authEnabled"] = _authEnabledCheck.IsChecked == true ? "yes" : "no";
         _workingConfig["authPoints"] = _authPointsCheck.IsChecked == true ? "yes" : "no";
         _workingConfig["authFollows"] = _authFollowsCheck.IsChecked == true ? "yes" : "no";
