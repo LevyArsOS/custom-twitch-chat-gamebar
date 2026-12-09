@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com), versioning: [SemVer](https://semver.org).
 
+## [0.3.0](https://github.com/LevyArsOS/custom-twitch-chat-gamebar/compare/v0.2.0...v0.3.0) - 2026-12-09
+
+### Added
+- **config:** add VIP, Mod, and Broadcaster highlight schema parity and UI [#16] (635d43c)
+
 ## [0.2.0](https://github.com/LevyArsOS/custom-twitch-chat-gamebar/compare/v0.1.1...v0.2.0) - 2026-12-06
 
 ### Added

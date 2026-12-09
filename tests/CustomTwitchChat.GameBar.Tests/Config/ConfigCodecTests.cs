@@ -9,11 +9,15 @@ public sealed class ConfigCodecTests
     [Fact]
     public void SchemaCatalog_ContainsAllExpectedFieldsAndLookupKeys()
     {
-        Assert.Equal(81, SchemaCatalog.Fields.Count);
+        Assert.Equal(87, SchemaCatalog.Fields.Count);
         Assert.Equal(SchemaCatalog.Fields.Count, SchemaCatalog.ByKey.Count);
         Assert.True(SchemaCatalog.ByKey.ContainsKey("channel"));
         Assert.True(SchemaCatalog.ByKey.ContainsKey("showGifs"));
         Assert.True(SchemaCatalog.ByKey.ContainsKey("gifMaxHeight"));
+        Assert.True(SchemaCatalog.ByKey.ContainsKey("showVipHighlight"));
+        Assert.True(SchemaCatalog.ByKey.ContainsKey("vipColor"));
+        Assert.True(SchemaCatalog.ByKey.ContainsKey("showModHighlight"));
+        Assert.True(SchemaCatalog.ByKey.ContainsKey("showBroadcasterHighlight"));
         Assert.True(SchemaCatalog.ByKey.ContainsKey("userNameBackgroundColor"));
         Assert.True(SchemaCatalog.ByKey.ContainsKey("textBorderRepeat"));
         Assert.True(SchemaCatalog.ByKey.ContainsKey("messageSliceWidth"));
@@ -49,6 +53,8 @@ public sealed class ConfigCodecTests
           "hideAfter": null,
           "showGifs": "invalid",
           "gifMaxHeight": 9999,
+          "showVipHighlight": "no",
+          "vipColor": "#E005B9",
           "extraUnknownKey": "dropped"
         }
         """;
@@ -66,6 +72,8 @@ public sealed class ConfigCodecTests
         Assert.Equal(999d, normalized["hideAfter"]);
         Assert.Equal("yes", normalized["showGifs"]);
         Assert.Equal(320d, normalized["gifMaxHeight"]);
+        Assert.Equal("no", normalized["showVipHighlight"]);
+        Assert.Equal("#E005B9", normalized["vipColor"]);
         Assert.False(normalized.ContainsKey("extraUnknownKey"));
     }
 

@@ -29,6 +29,9 @@ public sealed partial class SettingsWidgetPage
     private readonly CheckBox _cheersCheck;
     private readonly CheckBox _raidsCheck;
     private readonly CheckBox _streaksCheck;
+    private readonly CheckBox _vipHighlightCheck;
+    private readonly CheckBox _modHighlightCheck;
+    private readonly CheckBox _broadcasterHighlightCheck;
     private readonly CheckBox _authEnabledCheck;
     private readonly CheckBox _authPointsCheck;
     private readonly CheckBox _authFollowsCheck;
