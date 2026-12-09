@@ -63,6 +63,9 @@ public sealed partial class SettingsWidgetPage
         _cheersCheck = CreateCheck("Bits Cheers");
         _raidsCheck = CreateCheck("Raids");
         _streaksCheck = CreateCheck("Watch Streaks");
+        _vipHighlightCheck = CreateCheck("VIP Highlight");
+        _modHighlightCheck = CreateCheck("Mod Highlight");
+        _broadcasterHighlightCheck = CreateCheck("Broadcaster Highlight");
         _authEnabledCheck = CreateCheck("Enable Twitch Login (OAuth)", defaultChecked: false);
         _authPointsCheck = CreateCheck("Channel Points", defaultChecked: false);
         _authFollowsCheck = CreateCheck("Follows", defaultChecked: false);
